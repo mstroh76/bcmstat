@@ -34,7 +34,7 @@ up to Raspberrry Pi 5
 To install the latest version directly from this github repository:
 ```
 cd ~
-curl -Ls https://raw.githubusercontent.com/GrazerComputerClub/bcmstat/master/bcmstat -o bcmstat
+curl -Ls https://raw.githubusercontent.com/mstroh76/bcmstat/master/bcmstat -o bcmstat
 chmod +x bcmstat
 sudo mv bcmstat /usr/local/bin 
 ```
