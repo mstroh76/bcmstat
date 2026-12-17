@@ -1,10 +1,10 @@
-#!/usr/bin/env python
+#!/usr/bin/env python3
 # -*- coding: utf-8 -*-
 
 ################################################################################
 #
 #  Copyright (C) 2014 Neil MacLeod (bcmstat.sh@nmacleod.com)
-#   and GC2
+#   and contributors
 #
 #  This Program is free software; you can redistribute it and/or modify
 #  it under the terms of the GNU General Public License as published by
@@ -36,17 +36,17 @@
 ################################################################################
 from __future__ import print_function
 import os, sys, datetime, time, errno, subprocess, re, getpass
-import platform, socket, hashlib
+import platform, socket, hashlib, struct
 
 if sys.version_info >= (3, 0):
   import urllib.request as urllib2
 else:
   import urllib2
 
-GITHUB = "https://github.com/GrazerComputerClub/bcmstat"
+GITHUB = "https://github.com/mstroh76/bcmstat"
 #Original project: https://github.com/MilhouseVH/bcmstat
 #Additional fork:  https://github.com/timg236/bcmstat
-VERSION = "0.5.8"
+VERSION = "0.5.9"
 
 VCGENCMD = None
 VCDBGCMD = None
@@ -162,7 +162,7 @@ class RPIHardware():
     else:
       revision = self.readfile("/proc/device-tree/system/linux,revision", isbinary=True)
       if len(revision) == 4:
-        v = (ord(revision[0]) << 24) + (ord(revision[1]) << 16) + (ord(revision[2]) << 8) + (ord(revision[3]))
+        v = struct.unpack(">I", revision)[0]  # big-endian, works with Python 2 and 3
       else:
         v = 0
       return '{:08x}'.format(v)
@@ -1646,6 +1646,9 @@ def main(args):
 
   # Find out where vcgencmd/vcdbg binaries are...
   find_vcgencmd_vcdbg()
+  if not VCGENCMD:
+    print("ERROR: vcgencmd not found - bcmstat needs the Raspberry Pi firmware tools (e.g. Raspberry Pi OS)")
+    sys.exit(1)
 
   SWAP_ENABLED = (int(grep("SwapTotal", readfile("/proc/meminfo"), field=1, defaultvalue="0")) != 0)
 

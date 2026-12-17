@@ -1,5 +1,11 @@
 # Changelog
 
+## Version 0.5.9 (17/12/2026)
+* Fix: Read revision from device tree with Python 3 (Debian arm64)
+* Fix: Clear error message instead of crash if vcgencmd is missing
+* Change: Use python3 in shebang
+* Change: Update URL now points to mstroh76/bcmstat
+
 ## Version 0.5.8 (15/01/2024)
 * Add: Support for Pi5 by GC2
 * Add: Support for CM5, CM5 Lite, Pi 500 / 500+ and CM0 by GC2
